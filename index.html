@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Training Institute - Professional IT Education & Resources</title>
+    <style>
+        /* 完整内联 CSS 样式，确保所有样式正确加载 */
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .nav-logo a {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #3498db;
+        }
+
+        .register-btn {
+            background-color: #3498db;
+            color: white !important;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        #cart-count {
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -8px;
+            right: -12px;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* 横幅区域样式 */
+        .banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            min-height: 70vh;
+        }
+
+        .banner-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .banner-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .banner-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .banner-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: #2c3e50;
+        }
+
+        .banner-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .banner-img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* 通用区域样式 */
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        /* 课程网格样式 */
+        .courses-section, .resources-section {
+            padding: 5rem 0;
+        }
+
+        .courses-grid, .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card, .resource-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .course-card:hover, .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-image, .resource-image {
+            height: 200px;
+            background-color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .course-content, .resource-content {
+            padding: 1.5rem;
+        }
+
+        .course-title, .resource-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .course-description, .resource-description {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+
+        .course-duration, .resource-price {
+            font-weight: 600;
+            color: #e74c3c;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #2980b9;
+        }
+
+        /* 特色功能区域样式 */
+        .features-section {
+            padding: 5rem 0;
+            background-color: #f8f9fa;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* 页脚样式 */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3, .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #3498db;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        /* 表单样式 */
+        .form-section {
+            padding: 4rem 0;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        /* 购物车样式 */
+        .cart-section {
+            padding: 2rem 0;
+            min-height: 70vh;
+        }
+
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 80px 1fr auto auto auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            background: #3498db;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .cart-item-details h4 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: #f8f9fa;
+        }
+
+        .quantity-display {
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .cart-item-remove {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cart-item-remove:hover {
+            background: #c0392b;
+        }
+
+        .cart-summary {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .cart-summary h3 {
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem 0;
+        }
+
+        .summary-row.total {
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-top: 1px solid #ddd;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* 登录/注册消息样式 */
+        .login-message, .empty-message {
+            max-width: 500px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        /* 待办事项列表样式 */
+        .todo-section {
+            padding: 3rem 0;
+            background: #f8f9fa;
+        }
+
+        .todo-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .todo-input-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .todo-input-container input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .todo-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+
+        .todo-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            color: #7f8c8d;
+        }
+
+        .todo-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .todo-text {
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .todo-delete {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .todo-delete:hover {
+            background: #c0392b;
+        }
+
+        /* 订单管理样式 */
+        .management-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .action-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .action-card h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .action-card p {
+            margin-bottom: 1.5rem;
+            color: #7f8c8d;
+        }
+
+        .order-history {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .order-history h3 {
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .order-history-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .order-history-item h4 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .calculator-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .calculator-result {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .calculator-result h4 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem 0;
+        }
+
+        .result-row.total {
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-top: 1px solid #ddd;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* 订单确认样式 */
+        .order-confirm-section {
+            padding: 2rem 0;
+            min-height: 70vh;
+        }
+
+        .order-summary {
+            margin-top: 2rem;
+        }
+
+        .order-totals {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* 通知样式 */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #27ae60;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: transform 0.3s, opacity 0.3s;
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+                gap: 2rem;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 1rem;
+            }
+
+            .banner-title {
+                font-size: 2rem;
+            }
+
+            .banner-buttons {
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-item {
+                grid-template-columns: 60px 1fr;
+                grid-template-rows: auto auto;
+                gap: 0.5rem;
+            }
+            
+            .cart-item-quantity {
+                grid-column: 1 / -1;
+                justify-content: center;
+            }
+            
+            .cart-item-total {
+                text-align: right;
+            }
+            
+            .todo-input-container {
+                flex-direction: column;
+            }
+            
+            .calculator-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .management-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .nav-container {
+                padding: 1rem;
+            }
+            
+            .banner {
+                padding: 1.5rem 0.5rem;
+            }
+            
+            .banner-title {
+                font-size: 1.75rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .courses-grid, .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">IT Training Institute</a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="#courses" class="nav-link">Courses</a>
+                <a href="#resources" class="nav-link">Resource Kits</a>
+                <a href="cart.html" class="nav-link">Cart <span id="cart-count">0</span></a>
+                <div class="nav-auth" id="nav-auth">
+                    <a href="login.html" class="nav-link">Login</a>
+                    <a href="register.html" class="nav-link register-btn">Register</a>
+                </div>
+                <div class="nav-user" id="nav-user" style="display: none;">
+                    <span id="user-greeting">Welcome, User</span>
+                    <a href="order-management.html" class="nav-link">Order Management</a>
+                    <a href="#" id="logout-btn" class="nav-link">Logout</a>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner Section -->
+    <section class="banner">
+        <div class="banner-content">
+            <h1 class="banner-title">Professional IT Training Organization</h1>
+            <p class="banner-subtitle">Providing high-quality IT courses and teaching resources to boost your career development</p>
+            <div class="banner-buttons">
+                <a href="#courses" class="btn btn-primary">View Courses</a>
+                <a href="#resources" class="btn btn-secondary">Browse Resource Kits</a>
+            </div>
+        </div>
+        <div class="banner-image">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjMzQ5OGRiIi8+CjxwYXRoIGQ9Ik0xMDAgMjAwTDIwMCAxMDBMMzAwIDI1MEw0MDAgMTUwTDUwMCAzMDBMNzAwIDEwMEw4MDAgMjUwIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTUwIiByPSIyMCIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iNDUwIiBjeT0iMjUwIiByPSIyMCIgZmlsbD0id2hpdGUiLz4KPHJlY3QgeD0iMjUwIiB5PSIxMDAiIHdpZHRoPSIyMDAiIGhlaWdodD0iODAiIGZpbGw9IndoaXRlIi8+CjxyZWN0IHg9IjMwMCIgeT0iMzIwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjYwIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="IT Training" class="banner-img">
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <h2 class="section-title">Our IT Courses</h2>
+            <p class="section-subtitle">Choose the right IT career path for you</p>
+            <div class="courses-grid" id="courses-grid">
+                <!-- Courses will be loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Kits Section -->
+    <section id="resources" class="resources-section">
+        <div class="container">
+            <h2 class="section-title">Training Resource Kits</h2>
+            <p class="section-subtitle">High-quality teaching resources for educational institutions</p>
+            <div class="resources-grid" id="resources-grid">
+                <!-- Resource kits will be loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Professional Certification</h3>
+                    <p>All courses comply with Australian training framework standards and provide official certification</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Practice-Oriented</h3>
+                    <p>Course content focuses on practical operations with real project exercises</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Comprehensive Support</h3>
+                    <p>Full technical support and guidance throughout the learning process</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick shipping of resource kits after ordering to ensure teaching progress</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive To-Do List Section -->
+    <section class="todo-section">
+        <div class="container">
+            <h2 class="section-title">Order Task Manager</h2>
+            <p class="section-subtitle">Keep track of tasks related to your orders</p>
+            <div class="todo-container">
+                <div class="todo-input-container">
+                    <input type="text" id="todo-input" placeholder="Add a new task...">
+                    <button id="add-todo-btn" class="btn btn-primary">Add Task</button>
+                </div>
+                <div class="todo-list" id="todo-list">
+                    <!-- To-do items will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>IT Training Institute</h3>
+                    <p>Professional IT education institution dedicated to providing high-quality IT courses and teaching resources.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#resources">Resource Kits</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Training Street, Sydney, NSW 2000, Australia</li>
+                        <li><i class="fas fa-phone"></i> +61 2 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@ittraining.edu.au</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 IT Training Institute. All rights reserved. Registration Number: 12345</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Universal JavaScript functions - Student ID suffix 732
+
+        // Check user login status
+        function checkLoginStatus732() {
+            const currentUser = sessionStorage.getItem('currentUser');
+            const navAuth = document.getElementById('nav-auth');
+            const navUser = document.getElementById('nav-user');
+            const userGreeting = document.getElementById('user-greeting');
+            
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                if (navAuth) navAuth.style.display = 'none';
+                if (navUser) navUser.style.display = 'flex';
+                if (userGreeting) userGreeting.textContent = `Welcome, ${user.username}`;
+                return user;
+            } else {
+                if (navAuth) navAuth.style.display = 'flex';
+                if (navUser) navUser.style.display = 'none';
+                return null;
+            }
+        }
+
+        // Update cart count display
+        function updateCartCount732() {
+            const cartCount = document.getElementById('cart-count');
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            let totalItems = 0;
+            cart.forEach(item => {
+                totalItems += item.quantity;
+            });
+            
+            if (cartCount) {
+                cartCount.textContent = totalItems;
+            }
+        }
+
+        // Add to cart
+        function addToCart732(id, name, price, quantity) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Check if item already exists in cart
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: quantity
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount732();
+            
+            // Show success message
+            showNotification732(`"${name}" added to cart`);
+        }
+
+        // Show notification
+        function showNotification732(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: #27ae60;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 4px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                z-index: 1001;
+                transition: transform 0.3s, opacity 0.3s;
+                transform: translateX(100%);
+                opacity: 0;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+                notification.style.opacity = '1';
+            }, 100);
+            
+            // Hide notification
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize the homepage with student ID suffix 732
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check login status
+            checkLoginStatus732();
+            
+            // Update cart count
+            updateCartCount732();
+            
+            // Set up mobile menu toggle
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Set up logout functionality
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    sessionStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                });
+            }
+            
+            // Load data
+            if (document.getElementById('courses-grid')) {
+                loadCourses732();
+            }
+            
+            if (document.getElementById('resources-grid')) {
+                loadResources732();
+            }
+            
+            // Initialize to-do list if present
+            if (document.getElementById('todo-list')) {
+                initTodoList732();
+            }
+        });
+
+        // Load courses data
+        async function loadCourses732() {
+            try {
+                // Sample courses data - in a real implementation, this would come from courses.json
+                const courses = [
+                    {
+                        "id": 1,
+                        "title": "Diploma of Information Technology",
+                        "description": "Comprehensive IT diploma covering networking, programming, and systems administration.",
+                        "duration": "52 weeks",
+                        "assessment": "Practical projects and written exams",
+                        "sampleProject": "Build a web application with database integration"
+                    },
+                    {
+                        "id": 2,
+                        "title": "Certificate IV in Cybersecurity",
+                        "description": "Specialized certificate course focused on cybersecurity domain.",
+                        "duration": "26 weeks",
+                        "assessment": "Practical labs and case studies",
+                        "sampleProject": "Design and implement enterprise security solutions"
+                    },
+                    {
+                        "id": 3,
+                        "title": "Advanced Diploma of Network Security",
+                        "description": "Advanced networking course with security specialization.",
+                        "duration": "78 weeks",
+                        "assessment": "Network design projects and security audits",
+                        "sampleProject": "Design secure network infrastructure for organization"
+                    },
+                    {
+                        "id": 4,
+                        "title": "Certificate IV in Programming",
+                        "description": "Focused programming course covering multiple languages and paradigms.",
+                        "duration": "32 weeks",
+                        "assessment": "Coding assignments and projects",
+                        "sampleProject": "Develop a full-stack web application"
+                    },
+                    {
+                        "id": 5,
+                        "title": "Diploma of Software Development",
+                        "description": "Comprehensive software development course covering SDLC and agile methodologies.",
+                        "duration": "64 weeks",
+                        "assessment": "Team projects and individual assignments",
+                        "sampleProject": "Collaborate on enterprise software solution"
+                    }
+                ];
+                displayCourses732(courses);
+            } catch (error) {
+                console.error('Failed to load courses data:', error);
+            }
+        }
+
+        // Display courses
+        function displayCourses732(courses) {
+            const coursesGrid = document.getElementById('courses-grid');
+            if (!coursesGrid) return;
+            
+            coursesGrid.innerHTML = '';
+            
+            courses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card';
+                courseCard.innerHTML = `
+                    <div class="course-image">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">${course.title}</h3>
+                        <p class="course-description">${course.description}</p>
+                        <p class="course-duration">Duration: ${course.duration}</p>
+                        <p><strong>Assessment:</strong> ${course.assessment}</p>
+                        <p><strong>Sample Project:</strong> ${course.sampleProject}</p>
+                    </div>
+                `;
+                coursesGrid.appendChild(courseCard);
+            });
+        }
+
+        // Load resource kits data
+        async function loadResources732() {
+            try {
+                // Sample resource kits data - in a real implementation, this would come from resource-kits.json
+                const resources = [
+                    {
+                        "id": "ICT001",
+                        "unitNumber": "ICTICT532",
+                        "name": "Network Security Resource Kit",
+                        "description": "Comprehensive resources for teaching network security fundamentals including labs and assessments.",
+                        "price": 299.99
+                    },
+                    {
+                        "id": "ICT002",
+                        "unitNumber": "ICTPRG527",
+                        "name": "Python Programming Resource Kit",
+                        "description": "Complete Python programming teaching resources with exercises and projects.",
+                        "price": 249.99
+                    },
+                    {
+                        "id": "ICT003",
+                        "unitNumber": "ICTWEB514",
+                        "name": "Web Development Resource Kit",
+                        "description": "Full web development curriculum with HTML, CSS, JavaScript and backend technologies.",
+                        "price": 349.99
+                    },
+                    {
+                        "id": "ICT004",
+                        "unitNumber": "ICTICT523",
+                        "name": "Database Design Resource Kit",
+                        "description": "Database design and SQL teaching materials with practical examples.",
+                        "price": 279.99
+                    },
+                    {
+                        "id": "ICT005",
+                        "unitNumber": "ICTSAS527",
+                        "name": "System Administration Resource Kit",
+                        "description": "Comprehensive system administration training resources for various platforms.",
+                        "price": 319.99
+                    },
+                    {
+                        "id": "ICT006",
+                        "unitNumber": "ICTICT529",
+                        "name": "Cloud Computing Resource Kit",
+                        "description": "Cloud technologies and deployment strategies teaching materials.",
+                        "price": 329.99
+                    },
+                    {
+                        "id": "ICT007",
+                        "unitNumber": "ICTICT530",
+                        "name": "IT Project Management Resource Kit",
+                        "description": "Project management methodologies and tools for IT projects.",
+                        "price": 269.99
+                    },
+                    {
+                        "id": "ICT008",
+                        "unitNumber": "ICTICT531",
+                        "name": "Data Analytics Resource Kit",
+                        "description": "Data analysis and visualization techniques with practical applications.",
+                        "price": 299.99
+                    },
+                    {
+                        "id": "ICT009",
+                        "unitNumber": "ICTICT533",
+                        "name": "Mobile App Development Resource Kit",
+                        "description": "Mobile application development for iOS and Android platforms.",
+                        "price": 349.99
+                    },
+                    {
+                        "id": "ICT010",
+                        "unitNumber": "ICTICT534",
+                        "name": "IT Ethics and Governance Resource Kit",
+                        "description": "IT governance frameworks and ethical considerations in technology.",
+                        "price": 229.99
+                    }
+                ];
+                displayResources732(resources);
+            } catch (error) {
+                console.error('Failed to load resource kits data:', error);
+            }
+        }
+
+        // Display resource kits
+        function displayResources732(resources) {
+            const resourcesGrid = document.getElementById('resources-grid');
+            if (!resourcesGrid) return;
+            
+            resourcesGrid.innerHTML = '';
+            
+            resources.forEach(resource => {
+                const resourceCard = document.createElement('div');
+                resourceCard.className = 'resource-card';
+                resourceCard.innerHTML = `
+                    <div class="resource-image">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">${resource.name}</h3>
+                        <p class="resource-description">${resource.description}</p>
+                        <p><strong>Unit Number:</strong> ${resource.unitNumber}</p>
+                        <p class="resource-price">$${resource.price.toFixed(2)}</p>
+                        <button class="add-to-cart" data-id="${resource.id}" data-name="${resource.name}" data-price="${resource.price}">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+                resourcesGrid.appendChild(resourceCard);
+            });
+            
+            // Add event listeners to cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const currentUser = checkLoginStatus732();
+                    if (!currentUser) {
+                        alert('Please log in before adding items to cart');
+                        window.location.href = 'login.html';
+                        return;
+                    }
+                    
+                    const id = this.getAttribute('data-id');
+                    const name = this.getAttribute('data-name');
+                    const price = parseFloat(this.getAttribute('data-price'));
+                    
+                    addToCart732(id, name, price, 1);
+                    
+                    // Add animation effect
+                    this.textContent = 'Added!';
+                    this.style.backgroundColor = '#27ae60';
+                    setTimeout(() => {
+                        this.textContent = 'Add to Cart';
+                        this.style.backgroundColor = '#3498db';
+                    }, 1000);
+                });
+            });
+        }
+
+        // To-Do List functionality
+        function initTodoList732() {
+            const todoInput = document.getElementById('todo-input');
+            const addTodoBtn = document.getElementById('add-todo-btn');
+            const todoList = document.getElementById('todo-list');
+            
+            // Load existing to-do items
+            loadTodoItems732();
+            
+            // Add new to-do item
+            addTodoBtn.addEventListener('click', addTodoItem732);
+            
+            // Allow pressing Enter to add item
+            todoInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addTodoItem732();
+                }
+            });
+        }
+
+        // Load to-do items from localStorage
+        function loadTodoItems732() {
+            const todoList = document.getElementById('todo-list');
+            if (!todoList) return;
+            
+            const todoItems = JSON.parse(localStorage.getItem('todoItems')) || [];
+            
+            todoList.innerHTML = '';
+            
+            todoItems.forEach((item, index) => {
+                const todoItem = document.createElement('div');
+                todoItem.className = `todo-item ${item.completed ? 'completed' : ''}`;
+                todoItem.innerHTML = `
+                    <input type="checkbox" class="todo-checkbox" ${item.completed ? 'checked' : ''} data-index="${index}">
+                    <span class="todo-text">${item.text}</span>
+                    <button class="todo-delete" data-index="${index}"><i class="fas fa-trash"></i></button>
+                `;
+                todoList.appendChild(todoItem);
+            });
+            
+            // Add event listeners to checkboxes and delete buttons
+            document.querySelectorAll('.todo-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', toggleTodoItem732);
+            });
+            
+            document.querySelectorAll('.todo-delete').forEach(button => {
+                button.addEventListener('click', deleteTodoItem732);
+            });
+        }
+
+        // Add new to-do item
+        function addTodoItem732() {
+            const todoInput = document.getElementById('todo-input');
+            const text = todoInput.value.trim();
+            
+            if (text === '') {
+                showNotification732('Please enter a task');
+                return;
+            }
+            
+            const todoItems = JSON.parse(localStorage.getItem('todoItems')) || [];
+            todoItems.push({
+                text: text,
+                completed: false,
+                createdAt: new Date().toISOString()
+            });
+            
+            localStorage.setItem('todoItems', JSON.stringify(todoItems));
+            todoInput.value = '';
+            
+            loadTodoItems732();
+            showNotification732('Task added successfully');
+        }
+
+        // Toggle to-do item completion status
+        function toggleTodoItem732(e) {
+            const index = parseInt(e.target.getAttribute('data-index'));
+            const todoItems = JSON.parse(localStorage.getItem('todoItems')) || [];
+            
+            if (index >= 0 && index < todoItems.length) {
+                todoItems[index].completed = !todoItems[index].completed;
+                localStorage.setItem('todoItems', JSON.stringify(todoItems));
+                loadTodoItems732();
+            }
+        }
+
+        // Delete to-do item
+        function deleteTodoItem732(e) {
+            const index = parseInt(e.currentTarget.getAttribute('data-index'));
+            const todoItems = JSON.parse(localStorage.getItem('todoItems')) || [];
+            
+            if (index >= 0 && index < todoItems.length) {
+                todoItems.splice(index, 1);
+                localStorage.setItem('todoItems', JSON.stringify(todoItems));
+                loadTodoItems732();
+                showNotification732('Task deleted');
+            }
+        }
+    </script>
+</body>
+</html>
